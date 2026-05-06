@@ -1,0 +1,501 @@
+/* ===========================================================
+   FIX 1 — HERO HOME (texto abajo izquierda al lado del coche)
+   Aplica a #hero (pagina raiz) y #hero-main (pagina /inicio/)
+   =========================================================== */
+@media (min-width: 769px) {
+  #hero, #hero-main {
+    position: relative !important;
+  }
+  #hero > .e-con-inner,
+  #hero-main > .e-con-inner {
+    position: absolute !important;
+    bottom: clamp(40px, 6vh, 80px) !important;
+    left: clamp(20px, 4vw, 60px) !important;
+    right: auto !important;
+    width: auto !important;
+    max-width: min(60%, 720px) !important;
+    z-index: 5 !important;
+    align-items: flex-start !important;
+    padding: 0 !important;
+  }
+}
+
+/* Sec1, Sec2, Sec3: ajuste padding + reset margin negativo de headings/botones
+   (sin media query — aplicar siempre) */
+#hero .e-con-inner,
+#sec1 .e-con-inner,
+#sec2 .e-con-inner,
+#sec3 .e-con-inner {
+  padding-left: clamp(20px, 4vw, 60px) !important;
+  padding-right: clamp(20px, 4vw, 60px) !important;
+}
+#hero .elementor-widget-heading,
+#hero .elementor-widget-button,
+#hero .elementor-widget,
+#sec1 .elementor-widget-heading,
+#sec1 .elementor-widget-button,
+#sec1 .elementor-widget,
+#sec2 .elementor-widget-heading,
+#sec2 .elementor-widget-button,
+#sec2 .elementor-widget,
+#sec3 .elementor-widget-heading,
+#sec3 .elementor-widget-button,
+#sec3 .elementor-widget {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#hero .elementor-element[class*="e-b84ad31"],
+#sec1 .elementor-element[class*="e-b84ad31"],
+#sec2 .elementor-element[class*="e-b84ad31"],
+#sec3 .elementor-element[class*="e-b84ad31"],
+#hero .e-heading-base,
+#sec1 .e-heading-base,
+#sec2 .e-heading-base,
+#sec3 .e-heading-base {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+
+/* ===========================================================
+   FIX 2 — QUITAR SPEED LINES en cards de producto
+   =========================================================== */
+.woocommerce ul.products li.product::before,
+.woocommerce ul.products li.product::after {
+  display: none !important;
+  content: none !important;
+}
+
+
+/* ===========================================================
+   FIX 3 — GLOWS ENTRE SECCIONES con BURBUJAS reales
+   (radial-gradients multiples por color)
+   =========================================================== */
+#hero, #sec1, #sec2, #sec3 {
+  position: relative !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+}
+
+#hero::after,
+#sec1::before, #sec1::after,
+#sec2::before, #sec2::after,
+#sec3::before, #sec3::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 110px !important;
+  pointer-events: none !important;
+  z-index: 12 !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
+
+#hero::after,
+#sec3::after { bottom: -2px !important; }
+#sec1::before,
+#sec2::before,
+#sec3::before { top: -2px !important; }
+#sec1::after,
+#sec2::after { bottom: -2px !important; }
+
+/* ROJO (hero bottom + sec1 top) */
+#hero::after,
+#sec1::before {
+  background:
+    radial-gradient(circle 10px at 6% 50%, rgba(255,80,80,0.95) 0%, transparent 100%),
+    radial-gradient(circle 14px at 18% 30%, rgba(255,40,40,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 30% 65%, rgba(255,90,90,0.8) 0%, transparent 100%),
+    radial-gradient(circle 16px at 42% 35%, rgba(255,50,50,0.9) 0%, transparent 100%),
+    radial-gradient(circle 10px at 55% 70%, rgba(255,100,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 12px at 68% 30%, rgba(255,30,30,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 80% 60%, rgba(255,80,80,0.8) 0%, transparent 100%),
+    radial-gradient(circle 14px at 92% 35%, rgba(255,40,40,0.85) 0%, transparent 100%),
+    linear-gradient(120deg, transparent 0%, rgba(255,40,40,0.4) 50%, transparent 100%) !important;
+  filter: blur(2px) !important;
+}
+
+/* AZUL (sec1 bottom + sec2 top) */
+#sec1::after,
+#sec2::before {
+  background:
+    radial-gradient(circle 10px at 8% 50%, rgba(80,140,255,0.95) 0%, transparent 100%),
+    radial-gradient(circle 14px at 20% 30%, rgba(40,100,255,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 33% 65%, rgba(100,160,255,0.8) 0%, transparent 100%),
+    radial-gradient(circle 16px at 45% 35%, rgba(60,120,255,0.9) 0%, transparent 100%),
+    radial-gradient(circle 10px at 58% 70%, rgba(120,170,255,0.8) 0%, transparent 100%),
+    radial-gradient(circle 12px at 70% 30%, rgba(40,100,255,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 82% 60%, rgba(80,140,255,0.8) 0%, transparent 100%),
+    radial-gradient(circle 14px at 94% 35%, rgba(50,110,255,0.85) 0%, transparent 100%),
+    linear-gradient(120deg, transparent 0%, rgba(50,110,255,0.4) 50%, transparent 100%) !important;
+  filter: blur(2px) !important;
+}
+
+/* VERDE (sec2 bottom + sec3 top) */
+#sec2::after,
+#sec3::before {
+  background:
+    radial-gradient(circle 10px at 6% 50%, rgba(80,255,140,0.95) 0%, transparent 100%),
+    radial-gradient(circle 14px at 18% 30%, rgba(40,200,80,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 32% 65%, rgba(100,255,160,0.8) 0%, transparent 100%),
+    radial-gradient(circle 16px at 44% 35%, rgba(60,220,100,0.9) 0%, transparent 100%),
+    radial-gradient(circle 10px at 58% 70%, rgba(120,255,170,0.8) 0%, transparent 100%),
+    radial-gradient(circle 12px at 70% 30%, rgba(40,200,80,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 82% 60%, rgba(80,255,140,0.8) 0%, transparent 100%),
+    radial-gradient(circle 14px at 94% 35%, rgba(50,210,90,0.85) 0%, transparent 100%),
+    linear-gradient(120deg, transparent 0%, rgba(50,210,90,0.4) 50%, transparent 100%) !important;
+  filter: blur(2px) !important;
+}
+
+/* DORADO (sec3 bottom) */
+#sec3::after {
+  background:
+    radial-gradient(circle 10px at 8% 50%, rgba(255,220,100,0.95) 0%, transparent 100%),
+    radial-gradient(circle 14px at 20% 30%, rgba(220,170,40,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 33% 65%, rgba(255,210,80,0.8) 0%, transparent 100%),
+    radial-gradient(circle 16px at 45% 35%, rgba(240,180,60,0.9) 0%, transparent 100%),
+    radial-gradient(circle 10px at 58% 70%, rgba(255,225,120,0.8) 0%, transparent 100%),
+    radial-gradient(circle 12px at 70% 30%, rgba(220,170,40,0.9) 0%, transparent 100%),
+    radial-gradient(circle 16px at 82% 60%, rgba(255,220,100,0.8) 0%, transparent 100%),
+    radial-gradient(circle 14px at 94% 35%, rgba(230,180,50,0.85) 0%, transparent 100%),
+    linear-gradient(120deg, transparent 0%, rgba(230,180,50,0.4) 50%, transparent 100%) !important;
+  filter: blur(2px) !important;
+}
+
+
+/* ===========================================================
+   FIX 4 — TIENDA HERO (agrandar texto)
+   =========================================================== */
+#shop-hero-title {
+  font-size: clamp(3.4rem, 7vw, 6rem) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.05 !important;
+  margin: 0 0 14px !important;
+}
+#shop-hero-subtitle {
+  font-size: clamp(1.05rem, 1.4vw, 1.4rem) !important;
+  line-height: 1.55 !important;
+}
+#shop-hero-breadcrumb {
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em !important;
+}
+#shop-hero-left {
+  flex: 1.4 !important;
+  padding: clamp(40px, 5vw, 70px) !important;
+}
+#shop-hero-right {
+  flex: 1 !important;
+  max-width: 50% !important;
+}
+
+
+/* ===========================================================
+   FIX 5 — COLECCIÓN DEFINITIVA (divisor entre containers)
+   =========================================================== */
+#coleccion-manifiesto {
+  position: relative !important;
+  border-top: 2px solid #ff1a1a !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255,26,26,0.9),
+    0 -2px 20px rgba(255,26,26,0.5),
+    0 -4px 40px rgba(255,26,26,0.25) !important;
+}
+/* Override del orbe radial del CSS principal para que no rompa el divisor */
+body #coleccion-manifiesto::before {
+  display: none !important;
+}
+#coleccion-hero { padding-bottom: clamp(60px, 8vh, 110px) !important; }
+#coleccion-manifiesto { padding-top: clamp(60px, 8vh, 110px) !important; }
+
+
+/* ===========================================================
+   FIX 6 — BONO DE BIENVENIDA (potenciado)
+   =========================================================== */
+#bono-page {
+  position: relative !important;
+  overflow: hidden !important;
+}
+#bono-page > .e-con:first-child {
+  padding-top: 28px !important;
+  padding-bottom: 24px !important;
+  gap: 14px !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+#bono-page > .e-con:first-child::after {
+  content: "VIP" !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: clamp(8rem, 16vw, 16rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.05em !important;
+  color: rgba(255, 26, 26, 0.05) !important;
+  -webkit-text-stroke: 1px rgba(255, 26, 26, 0.18) !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  line-height: 1 !important;
+  user-select: none !important;
+  white-space: nowrap !important;
+}
+#bono-page > .e-con:first-child::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 24px !important;
+  top: 8% !important;
+  height: 84% !important;
+  width: 3px !important;
+  background: linear-gradient(180deg, transparent 0%, #ff1a1a 25%, #ff1a1a 75%, transparent 100%) !important;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.9), 0 0 30px rgba(255, 0, 0, 0.5) !important;
+  border-radius: 999px !important;
+  z-index: 3 !important;
+}
+#bono-page > .e-con:first-child > * {
+  position: relative !important;
+  z-index: 2 !important;
+}
+#bono-page .elementor-heading-title {
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em !important;
+  text-shadow: 0 0 40px rgba(255,0,0,0.5), 0 0 80px rgba(255,0,0,0.25), 0 2px 4px rgba(0,0,0,0.85) !important;
+}
+#bono-page .elementor-widget-text-editor {
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-left: 3px solid #b30000 !important;
+  border-radius: 10px !important;
+  padding: 18px 24px !important;
+  max-width: 480px !important;
+  backdrop-filter: blur(8px) !important;
+  box-shadow: -4px 0 20px rgba(255,0,0,0.15), inset 1px 0 0 rgba(255,26,26,0.4) !important;
+  transition: all 0.4s ease !important;
+}
+#bono-page .elementor-widget-text-editor:hover {
+  box-shadow: -6px 0 30px rgba(255,0,0,0.3), inset 2px 0 0 rgba(255,26,26,0.7) !important;
+  transform: translateX(4px) !important;
+}
+#bono-page .elementor-widget-text-editor p {
+  color: rgba(255,255,255,0.78) !important;
+  font-size: 0.98rem !important;
+  line-height: 1.7 !important;
+  margin: 0 !important;
+}
+#bono-page .elementor-button {
+  animation: btnPulse 2.5s ease-in-out infinite !important;
+}
+#bono-page .elementor-button:hover {
+  animation: none !important;
+  transform: translateY(-4px) scale(1.03) !important;
+  box-shadow: 0 14px 40px rgba(179,0,0,0.65), 0 0 80px rgba(255,0,0,0.25) !important;
+}
+@keyframes btnPulse {
+  0%,100% { box-shadow: 0 6px 20px rgba(179,0,0,0.5), 0 0 0 0 rgba(255,26,26,0.4); }
+  50%     { box-shadow: 0 6px 30px rgba(179,0,0,0.7), 0 0 0 8px rgba(255,26,26,0); }
+}
+@media (max-width: 768px) {
+  #bono-page > .e-con:first-child::after { display: none !important; }
+  #bono-page > .e-con:first-child::before { left: 12px !important; }
+  #bono-page .elementor-widget-text-editor { max-width: none !important; }
+}
+
+
+/* ===========================================================
+/* ===========================================================
+   FIX 7 — ICONOS HOME (#features-bg) estilo coleccion-features
+   La estructura real es:
+   #features-bg > .e-con (wrapper column) > .e-con (cada icono)
+   Convertimos el wrapper a row y cada card a columna sin caja
+   =========================================================== */
+#features-bg {
+  background:
+    repeating-linear-gradient(45deg,
+      transparent, transparent 2px,
+      rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px),
+    repeating-linear-gradient(-45deg,
+      transparent, transparent 2px,
+      rgba(255,255,255,0.008) 2px, rgba(255,255,255,0.008) 4px),
+    linear-gradient(180deg, #111111, #0a0a0a) !important;
+  border-top:    1px solid rgba(179, 0, 0, 0.3) !important;
+  border-bottom: 1px solid rgba(179, 0, 0, 0.3) !important;
+  padding: 50px clamp(20px, 4vw, 80px) !important;
+  box-shadow:
+    0 -10px 40px rgba(179, 0, 0, 0.1),
+    0  10px 40px rgba(0, 0, 0, 0.8),
+    inset 0 0 80px rgba(179, 0, 0, 0.03) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Wrapper interior — forzar a fila */
+#features-bg > .e-con {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: space-between !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Cada card de feature — sin borde, columna centrada */
+#features-bg > .e-con > .e-con {
+  flex: 1 !important;
+  padding: 20px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  position: relative !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: all 0.3s ease !important;
+  min-width: 0 !important;
+}
+
+/* Divisores verticales entre cards */
+#features-bg > .e-con > .e-con:not(:last-child) {
+  border-right: 1px solid rgba(255,255,255,0.08) !important;
+}
+
+/* Línea roja inferior al hover */
+#features-bg > .e-con > .e-con::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) scaleX(0) !important;
+  width: 60% !important;
+  height: 2px !important;
+  background: #b30000 !important;
+  box-shadow: 0 0 10px rgba(255,26,26,0.6) !important;
+  border-radius: 999px !important;
+  transition: transform 0.3s ease !important;
+}
+#features-bg > .e-con > .e-con:hover::after {
+  transform: translateX(-50%) scaleX(1) !important;
+}
+
+/* Icono — rojo con glow */
+#features-bg .elementor-icon,
+#features-bg .elementor-widget-icon .elementor-icon {
+  color: #b30000 !important;
+  font-size: 42px !important;
+  filter: drop-shadow(0 0 10px rgba(179,0,0,0.6)) !important;
+  margin-bottom: 16px !important;
+  transition: all 0.3s ease !important;
+  display: block !important;
+}
+#features-bg .elementor-icon svg {
+  fill: currentColor !important;
+  width: 48px !important;
+  height: 48px !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+#features-bg .elementor-icon i {
+  color: #b30000 !important;
+  font-size: 42px !important;
+}
+#features-bg > .e-con > .e-con:hover .elementor-icon {
+  color: #ff3333 !important;
+  filter: drop-shadow(0 0 20px rgba(255,0,0,1)) !important;
+  transform: translateY(-4px) scale(1.1) !important;
+}
+
+/* Título */
+#features-bg .elementor-heading-title {
+  color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  margin: 0 0 8px !important;
+  text-align: center !important;
+  transition: color 0.3s ease !important;
+}
+#features-bg > .e-con > .e-con:hover .elementor-heading-title {
+  color: #ff1a1a !important;
+}
+
+/* Descripción */
+#features-bg .elementor-widget-text-editor p,
+#features-bg .elementor-widget-text-editor {
+  color: rgba(255,255,255,0.5) !important;
+  font-size: 0.82rem !important;
+  margin: 0 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+  transition: color 0.3s ease !important;
+}
+#features-bg > .e-con > .e-con:hover .elementor-widget-text-editor p {
+  color: rgba(255,255,255,0.75) !important;
+}
+
+@media (max-width: 1024px) {
+  #features-bg > .e-con { flex-wrap: wrap !important; }
+  #features-bg > .e-con > .e-con { flex: 1 1 calc(50% - 1px) !important; }
+  #features-bg > .e-con > .e-con:nth-child(2) { border-right: none !important; }
+  #features-bg > .e-con > .e-con:nth-child(1),
+  #features-bg > .e-con > .e-con:nth-child(2) {
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  }
+}
+@media (max-width: 600px) {
+  #features-bg { padding: 40px 20px !important; }
+  #features-bg > .e-con > .e-con {
+    flex: 1 1 100% !important;
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  }
+  #features-bg > .e-con > .e-con:last-child { border-bottom: none !important; }
+}
+
+/* ===========================================================
+   FIX EXTRA — SCROLL REVEAL: forzar opacity 1 en home y secciones críticas
+   =========================================================== */
+body.home [data-reveal],
+#hero [data-reveal], #sec1 [data-reveal], #sec2 [data-reveal], #sec3 [data-reveal],
+#hero-main [data-reveal], #features-bg [data-reveal],
+#hero[data-reveal], #sec1[data-reveal], #sec2[data-reveal], #sec3[data-reveal],
+#hero-main[data-reveal], #features-bg[data-reveal],
+#shop-hero-tienda [data-reveal], #shop-hero-tienda[data-reveal],
+#bono-page [data-reveal], #bono-page[data-reveal],
+#coleccion-hero [data-reveal], #coleccion-manifiesto [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  filter: none !important;
+}
+
+/* ===========================================================
+   FIX CRÍTICO — BG body.home (Astra pone blanco por defecto)
+   =========================================================== */
+body.home,
+body.home .site,
+body.home .site-content,
+body.home .ast-container,
+body.home #content,
+body.home #primary,
+body.home .site-main {
+  background-color: #0a0a0a !important;
+}
+
+/* Asegurar que sec1, sec2, sec3 tengan bg oscuro de fallback */
+#hero, #sec1, #sec2, #sec3 {
+  background-color: #0a0a0a !important;
+}

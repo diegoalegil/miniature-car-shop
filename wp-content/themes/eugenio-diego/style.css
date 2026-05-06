@@ -1,0 +1,18 @@
+/*
+Theme Name:  Eugenio & Diego
+Theme URI:   https://live-eugenio-and-diego-shop.pantheonsite.io
+Description: Premium dark WooCommerce child theme built on Astra. Designed for a high-end miniature car collectibles boutique. Features a cinematic dark aesthetic with red accent branding, 13 JavaScript interaction modules, 3 PHP WooCommerce extensions, and a 3,200+ line design system built entirely with CSS custom properties.
+Author:      Diego
+Version:     1.0.0
+Template:    astra
+Tags:        woocommerce, dark, premium, custom-css, custom-menu, featured-images, full-width-template, rtl-language-support, sticky-post, translation-ready
+License:     GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: eugenio-diego
+*/
+
+/*
+ * All theme styles live in assets/css/main.css (design system + WooCommerce)
+ * and assets/css/fixes.css (layout overrides for Elementor containers).
+ * This file intentionally left minimal — WordPress requires it for theme registration.
+ */

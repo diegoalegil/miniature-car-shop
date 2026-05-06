@@ -1,0 +1,76 @@
+# ─── WordPress core (never commit) ───────────────────────────────────────────
+wp-admin/
+wp-includes/
+wp-login.php
+wp-blog-header.php
+wp-comments-post.php
+wp-cron.php
+wp-links-opml.php
+wp-load.php
+wp-mail.php
+wp-settings.php
+wp-signup.php
+wp-trackback.php
+xmlrpc.php
+index.php
+license.txt
+readme.html
+wp-activate.php
+
+# ─── WordPress config ─────────────────────────────────────────────────────────
+wp-config.php
+wp-config-sample.php
+
+# ─── Uploads & generated content ──────────────────────────────────────────────
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/backup-db/
+wp-content/cache/
+wp-content/advanced-cache.php
+wp-content/wp-cache-config.php
+
+# ─── All plugins (not part of this theme) ─────────────────────────────────────
+wp-content/plugins/
+
+# ─── Other themes ─────────────────────────────────────────────────────────────
+wp-content/themes/astra/
+wp-content/themes/astra-child/
+wp-content/themes/twentytwentyfour/
+wp-content/themes/twentytwentythree/
+wp-content/themes/twentytwentytwo/
+
+# ─── macOS ────────────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# ─── Editors & IDEs ───────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Node (if using build tools) ──────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ─── Environment & secrets ────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ─── Logs ─────────────────────────────────────────────────────────────────────
+*.log
+debug.log
+error_log
+
+# ─── Pantheon / hosting ───────────────────────────────────────────────────────
+.pantheon/
+pantheon.upstream.yml
