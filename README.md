@@ -46,7 +46,7 @@ wp-content/themes/eugenio-diego/
 │
 ├── assets/
 │   ├── css/
-│   │   ├── main.css                   # Sistema de diseño — 3.200+ líneas, 49 secciones
+│   │   ├── main.css                   # Sistema de diseño — 3.500+ líneas, 50 secciones
 │   │   └── fixes.css                  # Overrides de contenedores Elementor y polish final
 │   │
 │   └── js/
@@ -55,7 +55,8 @@ wp-content/themes/eugenio-diego/
 │       ├── magnetic.js                # Efecto magnético con interpolación LERP en botones
 │       ├── scroll-progress.js         # Barra de progreso de scroll fijada arriba
 │       ├── scroll-reveal.js           # Animaciones de entrada con IntersectionObserver
-│       ├── particle-field.js          # Campo de partículas canvas en el hero de la home
+│       ├── particle-field.js          # Campo de partículas canvas — 4 secciones de la home (rojo/azul/verde/dorado)
+│       ├── home-features-cta.js       # Inyecta features bar + CTA "Encuentra tu próxima joya" en home
 │       ├── cart-drawer.js             # Panel de carrito deslizante lateral
 │       ├── quick-view.js              # Modal de vista rápida de producto
 │       ├── quiz.js                    # Quiz "¿Qué coche eres?" con cupón al final
@@ -75,7 +76,7 @@ wp-content/themes/eugenio-diego/
 
 ## Sistema de diseño
 
-Todos los tokens visuales están definidos como variables CSS en `assets/css/main.css` y se usan de forma consistente en las 49 secciones del archivo.
+Todos los tokens visuales están definidos como variables CSS en `assets/css/main.css` y se usan de forma consistente en las 50 secciones del archivo.
 
 ### Paleta de colores
 
@@ -222,13 +223,23 @@ Las animaciones de entrada son uno de los elementos que más diferencian visualm
 
 ---
 
-### `particle-field.js` — Campo de partículas en el hero de la home
+### `particle-field.js` — Campo de partículas en las 4 secciones de la home
 
 **Qué hace:**
-Crea un canvas HTML invisible sobre el hero de la home y anima 110 partículas rojas flotando hacia arriba con velocidades y tamaños aleatorios. Cada partícula tiene su propio ciclo de vida (nace abajo, sube, muere arriba y renace). Se usa `requestAnimationFrame` para sincronizar con la tasa de refresco del monitor. Un `ResizeObserver` recalcula el tamaño del canvas cuando cambia el tamaño del contenedor.
+Recorre las 4 secciones principales de la home (`#hero`, `#sec1`, `#sec2`, `#sec3`) y monta sobre cada una un canvas con partículas que suben en bucle. Cada sección tiene **su propio color**: rojo en el hero, azul en Súper Deportivos (01), verde en Todoterrenos (02) y dorado en Exclusivos (03). Las partículas se renderizan con `shadowBlur` para un halo suave, tienen ciclo de vida con fade-in/fade-out y respawnan por la parte inferior. Se usa `requestAnimationFrame` y un único listener de `resize` con debounce.
 
 **Por qué se creó:**
-El hero de la home necesitaba profundidad y movimiento ambiental sin distraer del coche protagonista. Las partículas rojas flotantes crean una atmósfera dinámica que evoca velocidad y calor, coherente con el claim "NO VENDEMOS JUGUETES". Se desactiva en dispositivos con `prefers-reduced-motion` y se pausa automáticamente cuando la pestaña no está visible, para no consumir recursos innecesarios.
+La home tenía un hero estático sin movimiento ambiental. Pintar partículas con el color de cada categoría refuerza el código cromático del sitio (rojo = velocidad, azul = pista, verde = aventura, dorado = lujo) y da profundidad visual sin pesar. Se desactiva con `prefers-reduced-motion`.
+
+---
+
+### `home-features-cta.js` — Features bar + CTA "Encuentra tu próxima joya"
+
+**Qué hace:**
+Sólo en `body.home`, inyecta dos bloques al final del contenedor de Elementor: (1) una **barra de 4 features** con iconos SVG inline (Productos 100% originales · Envío seguro · Ediciones limitadas · Atención personalizada) y (2) la **CTA final** "ENCUENTRA TU PRÓXIMA JOYA" con párrafo descriptivo y botón rojo "Ir a la tienda →".
+
+**Por qué se creó:**
+La maqueta de referencia tenía estos dos bloques debajo de las 3 tarjetas de categorías y faltaba reproducirlos. En vez de modificar la página de Elementor (donde el cliente puede tocar contenido), se hace via JS para mantener los bloques bajo control de código y poder editarlos junto con el resto del tema. Los estilos viven en `main.css` (sección 50) usando los tokens del sistema.
 
 ---
 

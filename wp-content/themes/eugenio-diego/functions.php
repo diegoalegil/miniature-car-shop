@@ -35,7 +35,7 @@ add_action( 'wp_enqueue_scripts', function () {
         wp_get_theme( 'astra' )->get( 'Version' )
     );
 
-    // Design system — global CSS (3,200+ lines, 49 sections)
+    // Design system — global CSS (3,500+ lines, 50 sections)
     wp_enqueue_style(
         'ed-main',
         ED_URI . '/assets/css/main.css',
@@ -85,8 +85,9 @@ add_action( 'wp_enqueue_scripts', function () {
 
     // Home-only modules
     if ( is_front_page() || is_page( 'inicio' ) ) {
-        wp_enqueue_script( 'ed-particle-field', $js . 'particle-field.js', [], $v, true );
-        wp_enqueue_script( 'ed-quiz',           $js . 'quiz.js',           [], $v, true );
+        wp_enqueue_script( 'ed-particle-field',    $js . 'particle-field.js',    [], $v, true );
+        wp_enqueue_script( 'ed-quiz',              $js . 'quiz.js',              [], $v, true );
+        wp_enqueue_script( 'ed-home-features-cta', $js . 'home-features-cta.js', [], $v, true );
     }
 
     // WooCommerce modules

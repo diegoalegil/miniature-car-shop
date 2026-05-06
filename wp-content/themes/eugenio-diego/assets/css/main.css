@@ -3285,3 +3285,348 @@ body:not(.home) .site-main {
     .woocommerce-cart .cart-collaterals { display: none !important; }
     a { color: #000000 !important; text-decoration: underline; }
 }
+
+
+/* ═══════════════════════════════════════════════════
+   50 · INICIO — LAYOUT REFACTOR (calco maqueta)
+═══════════════════════════════════════════════════ */
+@media (min-width: 992px) {
+
+    /* Contenedor de página de Elementor */
+    .home .elementor-722 {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 0 !important;
+        background: #0a0a0a !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* HERO — fila completa */
+    .home #hero {
+        flex: 0 0 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        min-height: clamp(560px, 75vh, 760px) !important;
+    }
+    .home #hero::after { display: none !important; }
+
+    /* TARJETAS — 3 columnas edge-to-edge */
+    .home #sec1,
+    .home #sec2,
+    .home #sec3 {
+        flex: 0 0 33.3333% !important;
+        width: 33.3333% !important;
+        max-width: 33.3333% !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        height: 460px !important;
+        min-height: 460px !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+        position: relative !important;
+        isolation: isolate !important;
+        background-size: cover !important;
+        background-position: center !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        transition: filter 0.5s ease;
+    }
+    .home #sec3 { border-right: none !important; }
+    .home #sec1:hover,
+    .home #sec2:hover,
+    .home #sec3:hover { filter: brightness(1.30) saturate(1.15) !important; }
+
+    /* Glow inferior + tinte de color por tarjeta (sin pisar el ::before del bloque 28) */
+    .home #sec1 {
+        box-shadow:
+            inset 0 -110px 60px -50px rgba(0, 0, 0, 0.45),
+            inset 0 0 60px rgba(91, 155, 255, 0.12) !important;
+    }
+    .home #sec2 {
+        box-shadow:
+            inset 0 -110px 60px -50px rgba(0, 0, 0, 0.45),
+            inset 0 0 60px rgba(77, 214, 133, 0.10) !important;
+    }
+    .home #sec3 {
+        box-shadow:
+            inset 0 -110px 60px -50px rgba(0, 0, 0, 0.45),
+            inset 0 0 60px rgba(232, 196, 108, 0.14) !important;
+    }
+
+    /* Número 01 / 02 / 03 con halo multi-capa */
+    .home #sec1::after,
+    .home #sec2::after,
+    .home #sec3::after {
+        position: absolute !important;
+        top: 28px !important;
+        left: 32px !important;
+        font-family: 'Montserrat', sans-serif !important;
+        font-size: 38px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1px !important;
+        z-index: 10 !important;
+        pointer-events: none !important;
+        width: auto !important;
+        height: auto !important;
+        background: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        filter: none !important;
+        transform: none !important;
+        line-height: 1 !important;
+    }
+    .home #sec1::after {
+        content: "01" !important;
+        color: #5b9bff !important;
+        text-shadow:
+            0 0 8px rgba(91, 155, 255, 0.95),
+            0 0 22px rgba(91, 155, 255, 0.7),
+            0 0 50px rgba(91, 155, 255, 0.45),
+            0 0 90px rgba(91, 155, 255, 0.30),
+            0 2px 14px rgba(0, 0, 0, 0.7) !important;
+    }
+    .home #sec2::after {
+        content: "02" !important;
+        color: #4dd685 !important;
+        text-shadow:
+            0 0 8px rgba(77, 214, 133, 0.95),
+            0 0 22px rgba(77, 214, 133, 0.7),
+            0 0 50px rgba(77, 214, 133, 0.45),
+            0 0 90px rgba(77, 214, 133, 0.30),
+            0 2px 14px rgba(0, 0, 0, 0.7) !important;
+    }
+    .home #sec3::after {
+        content: "03" !important;
+        color: #e8c46c !important;
+        text-shadow:
+            0 0 8px rgba(232, 196, 108, 0.95),
+            0 0 22px rgba(232, 196, 108, 0.75),
+            0 0 50px rgba(232, 196, 108, 0.50),
+            0 0 90px rgba(232, 196, 108, 0.30),
+            0 2px 14px rgba(0, 0, 0, 0.7) !important;
+    }
+
+    /* Inner de cada tarjeta */
+    .home #sec1 > .e-con-inner,
+    .home #sec2 > .e-con-inner,
+    .home #sec3 > .e-con-inner {
+        padding: 80px 32px 32px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+        position: relative !important;
+        z-index: 3 !important;
+        text-align: left !important;
+    }
+
+    /* Tipografía atomic (h2.e-heading-base directos) */
+    .home #sec1 > .e-con-inner > h2,
+    .home #sec2 > .e-con-inner > h2,
+    .home #sec3 > .e-con-inner > h2 {
+        margin: 0 !important;
+        text-align: left !important;
+        align-self: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+    .home #sec1 > .e-con-inner > h2:nth-of-type(1),
+    .home #sec2 > .e-con-inner > h2:nth-of-type(1),
+    .home #sec3 > .e-con-inner > h2:nth-of-type(1) {
+        font-size: 13px !important;
+        letter-spacing: 3px !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        color: #fff !important;
+        line-height: 1.2 !important;
+    }
+    .home #sec1 > .e-con-inner > h2:nth-of-type(2),
+    .home #sec2 > .e-con-inner > h2:nth-of-type(2),
+    .home #sec3 > .e-con-inner > h2:nth-of-type(2) {
+        font-size: 24px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.5px !important;
+        line-height: 1.1 !important;
+        color: #fff !important;
+        margin-bottom: 6px !important;
+    }
+
+    /* Botones outlined estilo maqueta */
+    .home #sec1 .elementor-button,
+    .home #sec2 .elementor-button,
+    .home #sec3 .elementor-button {
+        background: transparent !important;
+        border: 1.5px solid !important;
+        border-radius: 0 !important;
+        padding: 11px 22px !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 2px !important;
+        text-transform: uppercase !important;
+        color: #fff !important;
+        transition: all 0.3s ease !important;
+        align-self: flex-start !important;
+        margin-top: 6px !important;
+    }
+    .home #sec1 .elementor-button { border-color: #5b9bff !important; }
+    .home #sec2 .elementor-button { border-color: #4dd685 !important; }
+    .home #sec3 .elementor-button { border-color: #e8c46c !important; }
+    .home #sec1 .elementor-button:hover { background: rgba(91, 155, 255, 0.18) !important; box-shadow: 0 0 16px rgba(91, 155, 255, 0.4) !important; }
+    .home #sec2 .elementor-button:hover { background: rgba(77, 214, 133, 0.18) !important; box-shadow: 0 0 16px rgba(77, 214, 133, 0.4) !important; }
+    .home #sec3 .elementor-button:hover { background: rgba(232, 196, 108, 0.18) !important; box-shadow: 0 0 16px rgba(232, 196, 108, 0.4) !important; }
+    .home #sec1 .elementor-widget-button,
+    .home #sec2 .elementor-widget-button,
+    .home #sec3 .elementor-widget-button {
+        align-self: flex-start !important;
+        width: auto !important;
+        text-align: left !important;
+    }
+
+    /* Brillo y encuadre por tarjeta */
+    .home #sec1,
+    .home #sec2,
+    .home #sec3 { filter: brightness(1.18) saturate(1.08) !important; }
+    .home #sec1 { background-position: 35% 60% !important; }
+    .home #sec2 { background-position: 55% 45% !important; background-size: 130% auto !important; }
+    .home #sec3 { background-position: 65% 50% !important; background-size: 130% auto !important; }
+
+    /* Canvas partículas por encima del overlay */
+    .home #sec1 > canvas.particle-field,
+    .home #sec2 > canvas.particle-field,
+    .home #sec3 > canvas.particle-field,
+    .home #hero > canvas.particle-field { z-index: 2 !important; }
+
+    /* Features bar — 4 columnas (Original · Envío · Limitadas · Atención) */
+    #home-features-bar {
+        width: 100%;
+        background: #0a0a0a;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 38px 24px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        box-sizing: border-box;
+    }
+    #home-features-bar .feat {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: rgba(255, 255, 255, 0.85);
+        justify-content: center;
+    }
+    #home-features-bar .feat .ico {
+        width: 44px; height: 44px; flex-shrink: 0;
+        display: grid; place-items: center;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(179, 0, 0, 0.18), rgba(179, 0, 0, 0.04));
+        border: 1px solid rgba(179, 0, 0, 0.45);
+        color: #ff4040;
+        box-shadow: inset 0 0 18px rgba(179, 0, 0, 0.18);
+    }
+    #home-features-bar .feat .ico svg { width: 22px; height: 22px; }
+    #home-features-bar .feat .txt { display: flex; flex-direction: column; }
+    #home-features-bar .feat .t1 {
+        font-size: 13px; font-weight: 700; letter-spacing: 0.5px; color: #fff;
+        text-transform: uppercase;
+    }
+    #home-features-bar .feat .t2 {
+        font-size: 12px; color: rgba(255, 255, 255, 0.55); margin-top: 2px;
+    }
+
+    /* CTA "Encuentra tu próxima joya" inyectada por snippet */
+    #home-cta-joya {
+        width: 100%;
+        background: #0a0a0a;
+        padding: 80px 24px 100px;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+    }
+    #home-cta-joya h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: clamp(28px, 3vw, 44px);
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        color: #fff;
+        margin: 0 0 14px;
+        text-transform: uppercase;
+    }
+    #home-cta-joya h2 span {
+        background: linear-gradient(90deg, #ff5252 0%, #ff8a8a 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    #home-cta-joya p {
+        color: rgba(255, 255, 255, 0.65);
+        font-size: 15px;
+        line-height: 1.6;
+        max-width: 560px;
+        margin: 0 auto 30px;
+    }
+    #home-cta-joya a.cta-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--primary);
+        color: #fff;
+        padding: 15px 38px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        border-radius: 40px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 24px rgba(179, 0, 0, 0.4);
+    }
+    #home-cta-joya a.cta-btn:hover {
+        background: var(--primary-hover);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 32px rgba(255, 26, 26, 0.55);
+    }
+    #home-cta-joya a.cta-btn::after {
+        content: "→";
+        font-size: 16px;
+        transition: transform 0.3s ease;
+    }
+    #home-cta-joya a.cta-btn:hover::after { transform: translateX(4px); }
+}
+
+/* Móvil/tablet — apilado limpio */
+@media (max-width: 991px) {
+    .home #sec1,
+    .home #sec2,
+    .home #sec3 {
+        border-radius: 0 !important;
+        margin: 0 !important;
+        height: auto !important;
+        min-height: 380px !important;
+    }
+    .home #hero::after { display: none !important; }
+    #home-cta-joya { padding: 50px 20px 70px; }
+    #home-features-bar { grid-template-columns: repeat(2, 1fr); padding: 24px 16px; gap: 18px; }
+}
+@media (max-width: 560px) {
+    #home-features-bar { grid-template-columns: 1fr; }
+    #home-features-bar .feat { justify-content: flex-start; }
+}
+
+/* Halo animado en números 01 / 02 / 03 */
+@keyframes numHaloPulse {
+    0%, 100% { filter: drop-shadow(0 0 6px currentColor); }
+    50%      { filter: drop-shadow(0 0 18px currentColor); }
+}
+@media (min-width: 992px) {
+    .home #sec1::after,
+    .home #sec2::after,
+    .home #sec3::after { animation: numHaloPulse 3.5s ease-in-out infinite; }
+}
