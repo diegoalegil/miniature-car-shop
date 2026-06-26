@@ -76,8 +76,9 @@
         var productId = idMatch ? idMatch[1] : '';
 
         m.querySelector('.qv-title').textContent = titleEl ? titleEl.textContent.trim() : 'Producto';
+        // El precio conserva innerHTML por el formato (símbolo de moneda, decimales) que genera WooCommerce
         m.querySelector('.qv-price').innerHTML   = priceEl ? priceEl.innerHTML : '';
-        m.querySelector('.qv-desc').innerHTML    = descEl  ? descEl.innerHTML  : '';
+        m.querySelector('.qv-desc').textContent  = descEl  ? descEl.textContent.trim() : '';
         var cats = Array.from(catLinks).map(function (a) { return a.textContent.trim(); }).slice(0, 3).join(' · ');
         m.querySelector('.qv-cat').textContent   = cats;
         var imgSrc = imgEl ? (imgEl.getAttribute('src') || imgEl.getAttribute('data-large_image') || '') : '';

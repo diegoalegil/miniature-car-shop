@@ -99,7 +99,7 @@
           '<div class="cd-thumb"><img src="' + escapeHtml(src) + '" alt=""></div>' +
           '<div class="cd-info">' +
             '<p class="cd-name">' + escapeHtml(name) + '</p>' +
-            '<div class="cd-meta">Cantidad: ' + escapeHtml(qty) + ' · <span class="cd-price">' + subtotal + '</span></div>' +
+            '<div class="cd-meta">Cantidad: ' + escapeHtml(qty) + ' · <span class="cd-price">' + escapeHtml(subtotal) + '</span></div>' +
           '</div>' +
           '<a class="cd-remove" href="' + escapeHtml(removeUrl) + '" aria-label="Quitar">×</a>' +
         '</div>';
@@ -114,7 +114,7 @@
     footer.innerHTML  =
       '<div class="cd-totals">' +
         '<span class="cd-totals-label">Total</span>' +
-        '<span class="cd-totals-amount">' + totalAmount + '</span>' +
+        '<span class="cd-totals-amount">' + escapeHtml(totalAmount) + '</span>' +
       '</div>' +
       '<div class="cd-actions">' +
         '<a href="' + _cartUrl + '" class="cd-btn cd-btn--secondary">Ver carrito</a>' +

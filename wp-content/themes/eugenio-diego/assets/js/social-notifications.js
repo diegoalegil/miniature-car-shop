@@ -7,6 +7,12 @@
 
   function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c];
+    });
+  }
+
   function getProducts() {
     return fetch('/wp-json/wc/store/v1/products?per_page=24', { credentials: 'same-origin' })
       .then(function (r) { return r.ok ? r.json() : []; })
@@ -43,9 +49,9 @@
     var prod = pick(items);
     var t    = ensureWrap();
     var thumb = t.querySelector('.st-thumb');
-    if (prod.thumb) thumb.style.backgroundImage = 'url(' + prod.thumb + ')';
+    if (prod.thumb) thumb.style.backgroundImage = 'url("' + encodeURI(prod.thumb) + '")';
     t.querySelector('.st-line').innerHTML =
-      '<strong>' + pick(NAMES) + '</strong> de ' + pick(CITIES) + ' compró ' + prod.title;
+      '<strong>' + pick(NAMES) + '</strong> de ' + pick(CITIES) + ' compró ' + escapeHtml(prod.title);
     t.querySelector('.st-time').textContent = pick(TIMES);
     requestAnimationFrame(function () { t.classList.add('is-visible'); });
     setTimeout(function () { t.classList.remove('is-visible'); }, 5500);
